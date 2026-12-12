@@ -40,6 +40,18 @@
       "depNameTemplate": "debian-snapshot",
       "datasourceTemplate": "custom.debian-snapshot",
       "versioningTemplate": "regex:^(?<major>\\d{8})T(?<minor>\\d{6})Z$"
+    },
+    {
+      "customType": "regex",
+      "description": "zizmor version run by zizmor-action",
+      "managerFilePatterns": [
+        "/(^|/)\\.github/workflows/[^/]+\\.ya?ml$/"
+      ],
+      "matchStrings": [
+        "zizmorcore/zizmor-action@\\S+ # \\S+\\s+with:\\s+version: (?<currentValue>\\S+)"
+      ],
+      "depNameTemplate": "zizmor",
+      "datasourceTemplate": "pypi"
     }
   ],
   "packageRules": [
@@ -69,6 +81,16 @@
     {
       "matchManagers": [
         "github-actions"
+      ],
+      "semanticCommitType": "ci",
+      "groupName": "GitHub Actions",
+      "schedule": [
+        "on monday"
+      ]
+    },
+    {
+      "matchDepNames": [
+        "zizmor"
       ],
       "semanticCommitType": "ci",
       "groupName": "GitHub Actions",
