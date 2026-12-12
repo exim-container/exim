@@ -1,6 +1,7 @@
 FROM docker.io/library/debian:13.8-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0 AS base
 
 ENV EXIM_VERSION=4.100.3
+ENV EXIM_COMMIT=8512851a8dd24d2f49a12ffa92f9780cc2be3b81
 ENV DEBIAN_SNAPSHOT=20261212T155306Z
 
 RUN \
@@ -49,7 +50,13 @@ RUN \
         libperl-dev \
         ca-certificates
 
-RUN git clone --depth 1 --branch "exim-${EXIM_VERSION}" https://code.exim.org/exim/exim.git /build/exim
+RUN \
+    git clone --depth 1 --branch "exim-${EXIM_VERSION}" https://code.exim.org/exim/exim.git /build/exim && \
+    commit="$(git -C /build/exim rev-parse HEAD)" && \
+    if [ "${commit}" != "${EXIM_COMMIT}" ]; then \
+        echo "exim-${EXIM_VERSION} points to ${commit}, expected ${EXIM_COMMIT}" >&2; \
+        exit 1; \
+    fi
 
 COPY Makefile-Linux /build/exim/src/Local/Makefile-Linux
 

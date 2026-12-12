@@ -22,11 +22,13 @@ A manual run with `force` publishes even when nothing changed.
 
 Renovate opens the pull requests:
 
-- a new Exim release, from the `exim-X.Y.Z` tags of `https://code.exim.org/exim/exim.git`, release candidates excluded;
+- a new Exim release, from the `exim-X.Y.Z` tags of `https://code.exim.org/exim/exim.git`, release candidates excluded, with the commit of the tag in `EXIM_COMMIT`;
 - the latest `debian-security` snapshot, whenever Renovate runs, from `https://snapshot.debian.org/mr/timestamp/?archive=debian-security`;
 - a new digest or point release of the `debian:13-slim` base image;
 - GitHub Actions, grouped, on Monday mornings.
 
 Exim minor and patch releases, snapshots and digests merge on their own once the CI is green. A snapshot that changes none of the installed packages merges without publishing anything. A major update (Exim 5, Debian 14) waits for a review.
+
+The build stops if the tag no longer points to `EXIM_COMMIT`. If upstream moves a tag, Renovate opens a digest update for it, which waits for a review.
 
 When a new Exim release does not build, look at the options in `Makefile-Linux`: upstream sometimes renames or drops one.

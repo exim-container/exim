@@ -20,7 +20,7 @@
         "/(^|/)Containerfile$/"
       ],
       "matchStrings": [
-        "ENV EXIM_VERSION=(?<currentValue>\\S+)"
+        "ENV EXIM_VERSION=(?<currentValue>\\S+)\\s+ENV EXIM_COMMIT=(?<currentDigest>[0-9a-f]{40})"
       ],
       "depNameTemplate": "exim",
       "packageNameTemplate": "https://code.exim.org/exim/exim.git",
@@ -91,6 +91,16 @@
       "matchCurrentVersion": "/^v?0\\./",
       "matchUpdateTypes": [
         "minor"
+      ],
+      "automerge": false
+    },
+    {
+      "description": "A moved upstream tag is a digest update, to review by hand",
+      "matchDepNames": [
+        "exim"
+      ],
+      "matchUpdateTypes": [
+        "digest"
       ],
       "automerge": false
     }
