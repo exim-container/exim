@@ -1,4 +1,4 @@
-FROM docker.io/library/debian:13.8-slim@sha256:353279db7fe205451ab3aaf24621c31ce51c344b72fc8a1e9e8003dc03833747 AS base
+FROM docker.io/library/debian:13.8-slim@sha256:faa19aad47c2bab02ff384beff2e98af8a452d6a089015a639b502e123d48979 AS base
 
 ENV EXIM_VERSION=4.100.3
 ENV EXIM_COMMIT=8512851a8dd24d2f49a12ffa92f9780cc2be3b81
