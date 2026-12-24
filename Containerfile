@@ -2,7 +2,7 @@ FROM docker.io/library/debian:13.8-slim@sha256:faa19aad47c2bab02ff384beff2e98af8
 
 ENV EXIM_VERSION=4.100.3
 ENV EXIM_COMMIT=8512851a8dd24d2f49a12ffa92f9780cc2be3b81
-ENV DEBIAN_SNAPSHOT=20261223T125311Z
+ENV DEBIAN_SNAPSHOT=20261223T215831Z
 
 RUN \
     rm -f /etc/apt/sources.list.d/debian.sources && \
